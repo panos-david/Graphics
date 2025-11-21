@@ -1,0 +1,26 @@
+#version 330 core
+
+// Input από το Vertex Shader (τα ονόματα πρέπει να είναι ΙΔΙΑ)
+in vec2 UV;
+in vec4 fragColor;
+
+// Output τελικό χρώμα πίξελ
+out vec4 color;
+
+// Uniforms
+uniform sampler2D myTextureSampler;
+uniform int useTexture;
+
+void main() {
+    if (useTexture == 1) {
+        // Αντικείμενο με Texture (CharacterA)
+        // Χρησιμοποιούμε ΜΟΝΟ το texture για να αποφύγουμε μαύρισμα αν το fragColor είναι λάθος.
+        // Η συνάρτηση texture() επιστρέφει vec4 (RGBA).
+        color = texture(myTextureSampler, UV);
+    } 
+    else {
+        // Αντικείμενα χωρίς Texture (Bullets, Enemies)
+        // Χρησιμοποιούμε το χρώμα που δώσαμε στη C++ (π.χ. Κίτρινο)
+        color = fragColor;
+    }
+}
